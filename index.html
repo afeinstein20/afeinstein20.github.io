@@ -11,7 +11,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
+    <meta name="description" content="Adina D. Feinstein, Assistant Professor of Physics and Astronomy at Michigan State University. Research on young stars, stellar flares, and exoplanet atmospheres; group openings, teaching resources, software, and talks.">
     <meta name="author" content="">
     <meta name="keywords" content="">
 
@@ -58,9 +58,27 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            document.querySelector('#mode').addEventListener('click',()=>{
-                document.querySelector('html').classList.toggle('dark');
-            })
+            const mode = document.querySelector('#mode');
+            const toggle = () => document.querySelector('html').classList.toggle('dark');
+            mode.addEventListener('click', toggle);
+            mode.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+            });
+
+            // Paper summary topic filter
+            const buttons = document.querySelectorAll('.filter-btn');
+            const papers = document.querySelectorAll('.paper');
+            buttons.forEach(b => b.addEventListener('click', () => {
+                buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+                papers.forEach(p => {
+                    p.hidden = b.dataset.topic !== 'all' && !p.dataset.topics.split(' ').includes(b.dataset.topic);
+                });
+            }));
+            // A sidebar link to a filtered-out paper resets the filter first
+            document.querySelectorAll('.docs-sidebar a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target && target.closest('.paper[hidden]')) document.querySelector('.filter-btn[data-topic="all"]').click();
+            }));
         });
 
 
@@ -78,16 +96,16 @@
 
     <div id="wrapper">
 
-        <div id="mode" >
+        <div id="mode" role="button" tabindex="0" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">
             <div class="dark">
                 <svg aria-hidden="true" viewBox="0 0 512 512">
-                    <title>lightmode</title>
+                    <title>Switch to light mode</title>
                     <path fill="currentColor" d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.7 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.3 94.7c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.4 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.7-47.3c13-6.5 13-24.7.2-31.1zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z"></path>
                 </svg>
             </div>
             <div class="light">
                 <svg aria-hidden="true" viewBox="0 0 512 512">
-                    <title>darkmode</title>
+                    <title>Switch to dark mode</title>
                     <path fill="currentColor" d="M283.211 512c78.962 0 151.079-35.925 198.857-94.792 7.068-8.708-.639-21.43-11.562-19.35-124.203 23.654-238.262-71.576-238.262-196.954 0-72.222 38.662-138.635 101.498-174.394 9.686-5.512 7.25-20.197-3.756-22.23A258.156 258.156 0 0 0 283.211 0c-141.309 0-256 114.511-256 256 0 141.309 114.511 256 256 256z"></path>
                 </svg>
             </div>
@@ -102,6 +120,12 @@
                         <div class="big-title text-center">
                             <h1>Adina D. Feinstein</h1>
                             <p class="lead">Assistant Professor in Physics and Astronomy at Michigan State University</p>
+<p class="contact-bar">
+  <a href="mailto:adina@msu.edu"><i class="fa fa-envelope" aria-hidden="true"></i> Email</a>
+  <a href="files/Feinstein_CV.pdf" target="_blank"><i class="fa fa-file-text-o" aria-hidden="true"></i> CV</a>
+  <a href="https://github.com/afeinstein20" target="_blank"><i class="fa fa-github" aria-hidden="true"></i> GitHub</a>
+  <a href="#positions">Join the group</a>
+</p>
                         </div>
                         <!-- end title -->
                     </div>
@@ -186,9 +210,17 @@
                                       </div>
 
                                       <div class="col-md-4">
-                                          <a href="files/leaf_headshot.jpg" data-rel="prettyPhoto"><img src="files/leaf_headshot.jpg" alt="" class="img-responsive img-thumbnail"></a>
+                                          <a href="files/leaf_headshot.jpg" data-rel="prettyPhoto"><img src="files/leaf_headshot.jpg" alt="Headshot of Adina Feinstein" class="img-responsive img-thumbnail"></a>
                                       </div>
 
+
+                                    <div class="col-md-12">
+                                      <!-- Remove or update the deadline line after February 15, 2027 -->
+                                      <div class="callout">
+                                        <p><b>Postdoc opening:</b> FirstLight Postdoctoral Fellowship, applications due February 15, 2027. <a href="#postdoc">Details</a></p>
+                                        <p><b>Latest news (July 2026):</b> Dr. Matthew Murphy was awarded a joint HST / XMM-Newton program. <a href="#news">All group news</a></p>
+                                      </div>
+                                    </div>
 
                                     <div class="col-md-12 full">
 
@@ -230,7 +262,7 @@
                                 <p>
                                   I received my B.S. in Astrophysics and a minor in English from Tufts University in 2018.
                                   I applied to 15 Ph.D. programs as a senior undergraduate student and was not admitted to any.
-                                  Instead, I joined the one-year Masters Program in Physical Sciences program at the University of Chicago.
+                                  Instead, I joined the one-year Masters Program in Physical Sciences at the University of Chicago.
                                   I graduated with my M.S. in 2019 before joining the Ph.D. program at the University of Chicago in the
                                   Department of Astronomy and Astrophysics. I successfully defended my Ph.D. thesis in March, 2023. From
                                   2023 - 2024, I was a NASA Sagan Postdoctoral Fellow at the
@@ -288,10 +320,10 @@
                           what these planets are like is by studying their atmospheres via transmission
                           spectroscopy. To do this, we observe a transit at multiple wavelengths to look for
                           absorption from specific molecular species which may be present in the atmosphere.
-                          Atmospheric observations of <i>mature</i> sub-Neptunes (t<sub>age</sub> > 1 Gyr)
+                          Atmospheric observations of <i>mature</i> sub-Neptunes (age > 1 Gyr)
                           have revealed statistically featureless transmission spectra, meaning we cannot
                           directly detect any atmospheric species. However <i>young</i> sub-Neptunes
-                          (t<sub>age</sub> &lt; 300 Myr), which have inflated radii compared to their mature
+                          (age &lt; 300 Myr), which have inflated radii compared to their mature
                           counterparts, may be more favorable targets for disentangling their atmospheric
                           compositions. I am the <b>PI of 257 hours of JWST time</b> (GO 5311, 5959, 8597) which will study the atmospheric
                           composition of nine young sub-Neptunes using a combination of NIRISS/SOSS, NIRCam/F322W2/F444W,
@@ -397,13 +429,13 @@
                           <b>Summer of 2025 (pictured left to right): Me, Ryan Groneck, Adalyn Gibson, Tatianna Jefferson, Meir Schochet</b>
                         </div>
                         <div class="col-md-6">
-                            <a href="files/group_summer2025.jpg" data-rel="prettyPhoto"><img src="files/group_summer2025.jpg" alt="" class="img-responsive img-thumbnail"></a>
+                            <a href="files/group_summer2025.jpg" data-rel="prettyPhoto"><img src="files/group_summer2025.jpg" alt="Group photo, summer 2025: Adina Feinstein, Ryan Groneck, Adalyn Gibson, Tatianna Jefferson, and Meir Schochet" class="img-responsive img-thumbnail"></a>
                         </div>
 
 
 
                         <!--<div class="col-md-4">
-                            <a href="files/leaf_headshot.jpg" data-rel="prettyPhoto"><img src="files/leaf_headshot.jpg" alt="" class="img-responsive img-thumbnail"></a>
+                            <a href="files/leaf_headshot.jpg" data-rel="prettyPhoto"><img src="files/leaf_headshot.jpg" alt="Headshot of Adina Feinstein" class="img-responsive img-thumbnail"></a>
                             <p></p>
                         </div>-->
 
@@ -466,6 +498,13 @@
                         <p>Please don't hesitate to reach out if you
                           have questions about any of the available positions (adina [at] msu [dot] edu).
                         </p>
+
+                        <table class="status">
+                          <tr><th scope="col">Career stage</th><th scope="col">Status</th><th scope="col">Last updated</th></tr>
+                          <tr><td><a href="#undergrad">Undergraduate</a></td><td><span class="badge-closed">Closed</span></td><td>November 2026</td></tr>
+                          <tr><td><a href="#grad">Graduate</a></td><td><span class="badge-closed">Closed</span></td><td>November 2026</td></tr>
+                          <tr><td><a href="#postdoc">Postdoctoral</a></td><td><span class="badge-open">Open</span> due February 15, 2027</td><td>December 2026</td></tr>
+                        </table>
 
                         <hr>
 
@@ -552,17 +591,7 @@
                                 </p>
                               -->
 
-                                <hr>
-
-                                <h5>Graduate School Application Example</h5>
-
-                                <p>
-                                  Applying to graduate school can be challenging to navigate. I seek to make this process
-                                  more transparent and equitable to undergraduate students who wish to pursue a Ph.D.
-                                  in astronomy/astrophysics. Our
-                                  <a href="https://astro.natsci.msu.edu/graduate/how-to-apply.aspx" target="_blank">department website</a>
-                                  hosts a number of great questions to answer when applying to our program, as well as other
-                                  Ph.D. programs.</p>
+                                <p>Preparing to apply elsewhere? See the <a href="#res-grad">graduate school application examples</a>.</p>
 
                             </div>
                         </div>
@@ -659,7 +688,19 @@
                                 <b>unacceptable to copy text, figures, or research project ideas</b>. The content of your application must be original.
                               </p>
 
+                              <p class="jump-links">Jump to: <a href="#res-grad">Graduate school</a> <a href="#res-postdoc">Postdoctoral</a> <a href="#res-faculty">Faculty</a></p>
+
                               <hr>
+
+                              <h4 id="res-grad">Graduate School</h4>
+                              <p>
+                                Applying to graduate school can be challenging to navigate. I seek to make this process
+                                more transparent and equitable to undergraduate students who wish to pursue a Ph.D.
+                                in astronomy/astrophysics. Our
+                                <a href="https://astro.natsci.msu.edu/graduate/how-to-apply.aspx" target="_blank">department website</a>
+                                hosts a number of great questions to answer when applying to our program, as well as other
+                                Ph.D. programs.
+                              </p>
 
                               <h5><b>Graduate School Application (2018)</b></h5>
                               <p>
@@ -677,6 +718,7 @@
                               </p>
                               <hr>
 
+                              <h4 id="res-postdoc">Postdoctoral</h4>
                               <h5><b>Postdoctoral Research Applications (2022)</b></h5>
                               <p>
                                 I seek to make the postdoctoral application process more transparent and equitable to graduate students
@@ -718,6 +760,7 @@
 
                               <hr>
 
+                              <h4 id="res-faculty">Faculty</h4>
                               <h5><b>Faculty Applications (2023)</b></h5>
                               <p>
                               While I have not sat on a hiring committee, below is some general guidance
@@ -756,7 +799,7 @@
                               </p>
                               <ul>
                                 <li><em>Give your program a title.</em> You do not have to stick to it later, but it gives readers something to remember, especially when reading
-                                  through a lot of application.</li>
+                                  through a lot of applications.</li>
                                 <li><em>Implicitly state projects for every career stage.</em> Structure your research plan so that undergraduates, graduate students, and
                                   postdocs could contribute to your program. One effective approach is to structure your application by two or three major projects as separate
                                   subsections, each of which can be divided into pieces suited to different levels. Again, you don't need to explicitly state projects you've been thinking about.</li>
@@ -771,7 +814,7 @@
                               <p>Unless the ad says otherwise, the research statement should be 3&ndash;5 pages and references usually do not count toward the page limit.</p>
 
                               <p>
-                                <b>Teaching Statement</b> - The teaching statement is usually teaching plus mentoring (and potentiall outreach). Address all three areas, even if the ad does not
+                                <b>Teaching Statement</b> - The teaching statement is usually teaching plus mentoring (and potentially outreach). Address all three areas, even if the ad does not
                                 explicitly ask for mentoring or outreach.
                               </p>
                               <ul>
@@ -789,7 +832,7 @@
                                   how you would handle difficult conversations (e.g., if a student is not on track to pass a qualifying exam, how would
                                   you help them reorient?).</li>
                                 <li><em>Outreach.</em> Research the department's outreach opportunities. Highlight 1&ndash;2 examples of outreach you participated in, either locally
-                                  or as part of national programs. Say how you will join or expand the outreach efforts in the department.
+                                  or as part of national programs. Say how you will join or expand the outreach efforts in the department.</li>
                               </ul>
 
 
@@ -805,8 +848,7 @@
                         <div class="col-md-12 left-align">
                           <h2 class="dark-text">Teaching<hr></h2>
                         </div>
-                        <p>Fall 2025: I am in the process of developing a new graduate level
-                           exoplanet and observational astronomy course. This course is meant
+                        <p>Beginning in Fall 2025, I developed a new graduate level exoplanet and observational astronomy course. The course is meant
                            as an introduction to exoplanet astronomy and modern observational
                            techniques. From the exoplanet perspective, we will focus on detection
                            techniques and atmospheric characterization. From the observational
@@ -816,23 +858,23 @@
                             skills around how to observe and reduce observations and a skillset
                             to evaluate and critique exoplanet-related results.
                         </p>
-                        <p>As part of my own philosophy on open science, I will be adding the
-                           slides from this class to my Speaker Deck profile and listing those
+                        <p>As part of my own philosophy on open science, I post the
+                           slides from this class to my Speaker Deck profile and list the
                            links here. If you are interested in adopting these slides for your
                            own course, you are welcome to do so with proper credit. I do not divide
                            slides by course date, but rather by topic. Here are the most recent slides
                            per each topic:
                         </p>
-                        <ul>
-                          <li>1. <a href="https://speakerdeck.com/afeinstein20/exo-obs-course-planet-formation-disks-and-radio-observations" target="_blank">Planet Formation and Radio Astronomy</a></li>
-                          <li>2. <a href="https://speakerdeck.com/afeinstein20/exo-obs-course-spectroscopy-plus-radial-velocity-technique" target="_blank">Spectroscopy and Radial Velocity Measurements</a></li>
-                          <li>3. <a href="https://speakerdeck.com/afeinstein20/exo-obs-course-photometry-and-transits" target="_blank">Photometry and Transits</a></li>
-                          <li>4. <a href="https://speakerdeck.com/afeinstein20/exo-obs-course-key-observational-concepts-ao-and-direct-imaging" target="_blank">Key Observational Concepts and Adaptive Optics Imaging</a></li>
-                          <li>5. How to Write Observing Proposals</li>
-                          <li>6. <a href="https://speakerdeck.com/afeinstein20/exo-obs-course-exoplanet-atmospheres" target="_blank">Exoplanet Atmospheres</a></li>
-                          <li>7. <a href="https://speakerdeck.com/afeinstein20/x-ray-science-and-atmospheric-escape" target="_blank">UV/X-ray Astronomy and Atmospheric Escape</a></li>
-                          <li>8. <a href="https://speakerdeck.com/afeinstein20/exo-obs-course-microlensing" target="_blank">Other Exoplanet Detection Techniques</a></li>
-                        </ul>
+                        <ol>
+                          <li><a href="https://speakerdeck.com/afeinstein20/exo-obs-course-planet-formation-disks-and-radio-observations" target="_blank">Planet Formation and Radio Astronomy</a></li>
+                          <li><a href="https://speakerdeck.com/afeinstein20/exo-obs-course-spectroscopy-plus-radial-velocity-technique" target="_blank">Spectroscopy and Radial Velocity Measurements</a></li>
+                          <li><a href="https://speakerdeck.com/afeinstein20/exo-obs-course-photometry-and-transits" target="_blank">Photometry and Transits</a></li>
+                          <li><a href="https://speakerdeck.com/afeinstein20/exo-obs-course-key-observational-concepts-ao-and-direct-imaging" target="_blank">Key Observational Concepts and Adaptive Optics Imaging</a></li>
+                          <li>How to Write Observing Proposals <!-- TODO: add slide deck link --></li>
+                          <li><a href="https://speakerdeck.com/afeinstein20/exo-obs-course-exoplanet-atmospheres" target="_blank">Exoplanet Atmospheres</a></li>
+                          <li><a href="https://speakerdeck.com/afeinstein20/x-ray-science-and-atmospheric-escape" target="_blank">UV/X-ray Astronomy and Atmospheric Escape</a></li>
+                          <li><a href="https://speakerdeck.com/afeinstein20/exo-obs-course-microlensing" target="_blank">Other Exoplanet Detection Techniques</a></li>
+                        </ol>
 
                         <p>If you are interested in running a similar course at your university, I am
                            happy to discuss further and share my course schedule and problem sets via email.
@@ -916,14 +958,23 @@
                         </div>
                         <!-- end row -->
 
+                        <div class="filters" role="group" aria-label="Filter papers by topic">
+                          <button type="button" class="filter-btn" data-topic="all" aria-pressed="true">All</button>
+                          <button type="button" class="filter-btn" data-topic="flares" aria-pressed="false">Stellar flares</button>
+                          <button type="button" class="filter-btn" data-topic="atmospheres" aria-pressed="false">Exoplanet atmospheres</button>
+                          <button type="button" class="filter-btn" data-topic="interstellar" aria-pressed="false">Interstellar objects</button>
+                        </div>
+
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="interstellar">
 
                               <div class="col-md-12">
                                   <h4 id="atlas">Precovery Observations of 3I/ATLAS in TESS Suggests Distant Activity</h4>
-                                  <p>
-                                    3I/ATLAS is the third macroscopic interstellar object detected traversing the Solar System.
+<p class="takeaway">TESS saw the interstellar object 3I/ATLAS two months before its discovery, and its brightness suggests it may already have been active at about 6.4 au.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>3I/ATLAS is the third macroscopic interstellar object detected traversing the Solar System.
                                     Since its initial discovery on UT 01 July 2025, hundreds of hours on a range of observational
                                     facilities have been dedicated to measure the physical properties of this object. These
                                     observations have provided astrometry to refine the orbital solution, photometry to measure
@@ -937,11 +988,9 @@
                                     ∼6.4 au. Additionally, we extract a ∼20 day light curve and find no statistically significant
                                     evidence of a nucleus rotation period. Nevertheless, the data presented here are some of the
                                     earliest precovery images of 3I/ATLAS and may be used in conjunction with future observations
-                                    to constrain the properties of our third interstellar interloper.
-                                  <br> <br>
-                                  <a class="btn btn-primary disabled" aria-disabled="true">Summary in Progress</a>
-                                  <a href="https://arxiv.org/abs/2507.21967" target="_blank" class="btn btn-info">Read the Paper</a>
-                                </p>
+                                    to constrain the properties of our third interstellar interloper.</p>
+</details>
+<p class="paper-links"><a href="https://arxiv.org/abs/2507.21967" target="_blank" class="btn btn-info">Read the Paper</a></p>
                               </div>
                               <!-- end col -->
                         </div>
@@ -949,13 +998,15 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="flares">
 
                             <div class="col-md-12">
                                 <h4 id="flare_evolution">Evolution of Flare Activity in
                                   GKM Stars Younger Than 300 Myr over Five Years of TESS Observations</h4>
-                                <p>
-                                  Stellar flares are short-duration (&lt; hours) bursts of radiation associated with surface
+<p class="takeaway">Across 3160 young stars, the slope of the flare frequency distribution saturates and stays constant out to 300 Myr.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>Stellar flares are short-duration (&lt; hours) bursts of radiation associated with surface
                                   magnetic reconnection events. Stellar magnetic activity generally decreases as a function
                                   of both the age and Rossby number, R<sub>0</sub>, a measure of the relative importance of the
                                   convective and rotational dynamos. Young stars (&lt; 300 Myr) have typically been overlooked
@@ -965,23 +1016,20 @@
                                   Satellite at 2 minute cadence. We identified 26,355 flares originating from 3160 stars
                                   and robustly measured the rotation periods of 1847 stars. We measure and find the flare
                                   frequency distribution slope, α, saturates for all spectral types at α ∼ −0.5 and is
-                                  constant over 300 Myr. Additionally, we find that flare rates for stars with t<sub>age</sub> = 50–250 Myr
+                                  constant over 300 Myr. Additionally, we find that flare rates for stars with age = 50–250 Myr
                                   are saturated below R<sub>0</sub> &lt; 0.14, which is consistent with other indicators of magnetic
                                   activity. We find evidence of annual flare rate variability in eleven stars, potentially
                                   correlated with long-term stellar activity cycles. Additionally, we crossmatch our entire
                                   sample with the Galaxy Evolution Explorer and find no correlation between flare rate and
                                   far- and near-ultraviolet flux. Finally, we find the flare rates of planet-hosting stars
                                   are relatively lower than comparable, larger samples of stars, which may have ramifications
-                                  for the atmospheric evolution of short-period exoplanets.
-                                  <br><br>
-                                  The project was written and compiled using
+                                  for the atmospheric evolution of short-period exoplanets.</p>
+</details>
+<p class="extra">The project was written and compiled using
                                   <a href="https://github.com/showyourwork/showyourwork" target="_blank">showyourwork!</a>.
                                   The data and Python scripts for this project can be found on
-                                  <a href="https://github.com/afeinstein20/young-stellar-flares" target="_blank">GitHub</a>.
-                                <br> <br>
-                                <a class="btn btn-primary disabled" aria-disabled="true">Summary in Progress</a>
-                                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ad4edf" target="_blank" class="btn btn-info">Read the Paper</a>
-                              </p>
+                                  <a href="https://github.com/afeinstein20/young-stellar-flares" target="_blank">GitHub</a>.</p>
+<p class="paper-links"><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ad4edf" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -989,24 +1037,24 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="atmospheres">
 
                             <div class="col-md-12">
                                 <h4 id="uv_planets">HST Far-ultraviolet Transit
                                   Observations of Two Neptune Progenitors Younger than 30 Myr</h4>
-                                <p>
-                                  Photoevaporation is believed to dominate the removal of planetary
+<p class="takeaway">Far-UV transits of AU Mic b and V1298 Tau c show no evidence of atmospheric mass loss.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>Photoevaporation is believed to dominate the removal of planetary
                                   atmospheres when they are young (&lt; 100 Myr). Signatures of atmospheric
                                   mass-loss can be observed in the ultraviolet (UV) through the near-infrared.
                                   We present Far-UV transit observations of AU Mic b (∼22 Myr) and V1298 Tau c (∼28 Myr)
                                   with the Hubble Space Telescope. We search for evidence of
                                   escaping metals in the C II, Si II, and Si III emission lines and compare
                                   their behavior to tracers of stellar activity. We detect no evidence of
-                                  atmospheric mass loss, and place upper limits on the radii of AU Mic b and V1298 Tau c.
-                                <br> <br>
-                                <a class="btn btn-primary disabled" aria-disabled="true">Summary in Progress</a>
-                                <a href="https://iopscience.iop.org/article/10.3847/2515-5172/ad35b7" target="_blank" class="btn btn-info">Read the Paper</a>
-                              </p>
+                                  atmospheric mass loss, and place upper limits on the radii of AU Mic b and V1298 Tau c.</p>
+</details>
+<p class="paper-links"><a href="https://iopscience.iop.org/article/10.3847/2515-5172/ad35b7" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -1014,12 +1062,14 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="atmospheres">
 
                             <div class="col-md-12">
                                 <h4 id="wasp_39">Early Release Science of the exoplanet WASP-39b with JWST NIRISS</h4>
-                                <p>
-                                  The Saturn-mass exoplanet WASP-39b has been the subject of extensive efforts to
+<p class="takeaway">JWST NIRISS reveals water, potassium, and patchy clouds in the atmosphere of the Saturn-mass planet WASP-39b.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>The Saturn-mass exoplanet WASP-39b has been the subject of extensive efforts to
                                   determine its atmospheric properties using transmission spectroscopy. However,
                                   these efforts have been hampered by modelling degeneracies between composition
                                   and cloud properties that are caused by limited data quality. Here we
@@ -1032,16 +1082,13 @@
                                   WASP-39b, favouring a heavy-element enhancement (‘metallicity’) of about 10–30 times
                                   the solar value, a sub-solar carbon-to-oxygen (C/O) ratio and a solar-to-super-solar
                                   potassium-to-oxygen (K/O) ratio. The observations are also best explained by
-                                  wavelength-dependent, non-grey clouds with inhomogeneous coverage of the planet’s terminator.
-                                  <br><br>
-                                  The code for this project can be found on
+                                  wavelength-dependent, non-grey clouds with inhomogeneous coverage of the planet’s terminator.</p>
+</details>
+<p class="extra">The code for this project can be found on
                                   <a href="https://github.com/afeinstein20/wasp39b_niriss_paper" target="_blank">GitHub</a>
                                   and the data can be found on
-                                  <a href="https://zenodo.org/records/7709712" target="_blank">Zenodo</a>.
-                                  <br> <br>
-                                  <a class="btn btn-primary disabled" aria-disabled="true">Summary in Progress</a>
-                                  <a href="https://www.nature.com/articles/s41586-022-05674-1" target="_blank" class="btn btn-info">Read the Paper</a>
-                                </p>
+                                  <a href="https://zenodo.org/records/7709712" target="_blank">Zenodo</a>.</p>
+<p class="paper-links"><a href="https://www.nature.com/articles/s41586-022-05674-1" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -1049,14 +1096,16 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="flares atmospheres">
 
                             <div class="col-md-12">
                                 <h4 id="au_mic_fuv">AU Microscopii in the Far-UV:
                                   Observations in Quiescence, during Flares,
                                   and Implications for AU Mic b and c</h4>
-                                <p>
-                                  High-energy X-ray and ultraviolet (UV) radiation
+<p class="takeaway">Flares on the young star AU Mic may raise the atmospheric mass-loss rate of its inner planet by orders of magnitude.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>High-energy X-ray and ultraviolet (UV) radiation
                                   from young stars impacts planetary atmospheric chemistry
                                   and mass loss. The active ∼22 Myr M dwarf AU Mic hosts two
                                   exoplanets orbiting interior to its debris disk. Therefore, this
@@ -1077,16 +1126,14 @@
                                   g s<sup>−1</sup>, although this rate can be as high as ∼10<sup>14</sup> g s<sup>−1</sup> during flares with
                                   L<sub>flare</sub> ≥ 10<sup>33</sup> erg s<sup>−1</sup>. Finally, we model the transmission
                                   spectra for AU Mic b and c with a new panchromatic spectrum of AU Mic and motivate future
-                                  JWST observations of these planets.
-                                  <br><br>
-                                  The code for this project can be found on
+                                  JWST observations of these planets.</p>
+</details>
+<p class="extra">The code for this project can be found on
                                   <a href="https://github.com/afeinstein20/cos_flares" target="_blank">GitHub</a> and the
                                   data can be found on
-                                  <a href="https://zenodo.org/records/6386814" target="_blank">Zenodo</a>.
-                                <br> <br>
-                                <a href="summaries/coolstars21.html" target="_blank" class="btn btn-primary">Read the Summary</a>
-                                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac8107" target="_blank" class="btn btn-info">Read the Paper</a>
-                              </p>
+                                  <a href="https://zenodo.org/records/6386814" target="_blank">Zenodo</a>.</p>
+<p class="paper-links"><a href="summaries/coolstars21.html" target="_blank" class="btn btn-primary">Read the Summary</a>
+                                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac8107" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -1094,13 +1141,15 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="flares">
 
                             <div class="col-md-12">
                                 <h4 id="criticality">Testing Self-organized Criticality
                                   across the Main Sequence Using Stellar Flares from TESS</h4>
-                                <p>
-                                  Self-organized criticality describes a class of dynamical systems that
+<p class="takeaway">Main-sequence stars of all masses and ages show flare energy distributions similar to the Sun's.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>Self-organized criticality describes a class of dynamical systems that
                                   maintain themselves in an attractor state with no intrinsic length or
                                   timescale. Fundamentally, this theoretical construct requires a mechanism
                                   for instability that may trigger additional instabilities locally via
@@ -1120,11 +1169,10 @@
                                   universally maintain a critical state in their coronal topologies via magnetic
                                   reconnection events. If this interpretation proves correct, we may be able to infer
                                   properties of magnetic fields, interior structure, and dynamo mechanisms for stars
-                                  that are otherwise unresolved point sources.
-                                <br> <br>
-                                <a href="summaries/criticality.html" target="_blank" class="btn btn-primary">Read the Summary</a>
-                                <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ac4b5e" target="_blank" class="btn btn-info">Read the Paper</a>
-                              </p>
+                                  that are otherwise unresolved point sources.</p>
+</details>
+<p class="paper-links"><a href="summaries/criticality.html" target="_blank" class="btn btn-primary">Read the Summary</a>
+                                <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ac4b5e" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -1132,13 +1180,15 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="atmospheres">
 
                             <div class="col-md-12">
                                 <h4 id="halpha_transit">H-Alpha and Ca II Infrared Triplet Variations
                                   During a Transit of the 23 Myr Planet V1298 Tau c</h4>
-                                <p>
-                                  Young transiting exoplanets (&lt; 100 Myr) provide crucial insight into atmospheric
+<p class="takeaway">H-alpha changes during a transit of V1298 Tau c could be escaping gas, but stellar activity can also explain them.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>Young transiting exoplanets (&lt; 100 Myr) provide crucial insight into atmospheric
                                   evolution via photoevaporation. However, transmission spectroscopy measurements
                                   to determine atmospheric composition and mass loss are challenging due to the
                                   activity and prominent stellar disk inhomogeneities present on young stars. We
@@ -1153,14 +1203,12 @@
                                   observations of other young stars that lack transiting planets over similar
                                   timescales. We show this variation can also be explained by the presence of starspots
                                   with surrounding facular regions. More observations both in and out of the transits
-                                  of V1298 Tau c are required to determine the nature of the Ca II IRT and Hα line variations.
-                                  <br><br>
-                                  The data and Python scripts affiliated with this publication can be found on
-                                  <a href="https://zenodo.org/records/5196511" target="_blank">Zenodo</a>.
-                                <br> <br>
-                                <a href="summaries/tsc2.html" target="_blank" class="btn btn-primary">Read the Summary</a>
-                                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac1f24" target="_blank" class="btn btn-info">Read the Paper</a>
-                              </p>
+                                  of V1298 Tau c are required to determine the nature of the Ca II IRT and Hα line variations.</p>
+</details>
+<p class="extra">The data and Python scripts affiliated with this publication can be found on
+                                  <a href="https://zenodo.org/records/5196511" target="_blank">Zenodo</a>.</p>
+<p class="paper-links"><a href="summaries/tsc2.html" target="_blank" class="btn btn-primary">Read the Summary</a>
+                                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac1f24" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -1168,29 +1216,30 @@
 
                         <hr>
 
-                        <div class="row">
+                        <div class="row paper" data-topics="flares">
 
                             <div class="col-md-12">
                                 <h4 id="cnn">Flare Statistics for Young Stars from a Convolutional
                                   Neural Network Analysis of TESS Data</h4>
-                                <p>
-                                  All-sky photometric time-series missions have allowed for the monitoring of thousands of young (t<sub>age</sub> &lt; 800 Myr)
+<p class="takeaway">A neural network, stella, finds flares in TESS data and shows how flare rates change with stellar age and temperature.</p>
+<details>
+<summary>Read the abstract</summary>
+<p>All-sky photometric time-series missions have allowed for the monitoring of thousands of young (age &lt; 800 Myr)
                                   stars in order to understand the evolution of stellar activity. Here, we developed a convolutional neural network
                                   (CNN), stella, specifically trained to find flares in Transiting Exoplanet Survey Satellite (TESS) short-cadence
                                   data. We applied the network to 3200 young stars in order to evaluate flare rates as a function of age and spectral
                                   type. The CNN takes a few seconds to identify flares on a single light curve. We also measured rotation periods for
                                   1500 of our targets and find that flares of all amplitudes are present across all spot phases, suggesting high spot
-                                  coverage across the entire surface. Additionally, flare rates and amplitudes decrease for stars t<sub>age</sub> > 50 Myr across
+                                  coverage across the entire surface. Additionally, flare rates and amplitudes decrease for stars age > 50 Myr across
                                   all temperatures T<sub>eff</sub> ≥ 4000 K, while stars from 2300 ≤ T<sub>eff</sub> &lt; 4000 K show no evolution across 800 Myr. Stars of
                                   T<sub>eff</sub> ≤ 4000 K also show higher flare rates and amplitudes across all ages. We investigate the effects of high
                                   flare rates on photoevaporative atmospheric mass loss for young planets. In the presence of flares, planets lose
                                   4%–7% more atmosphere over the first 1 Gyr. stella is an open-source Python toolkit hosted on
                                   <a href="https://github.com/afeinstein20/stella" target="_blank">GitHub</a> and
-                                  <a href="https://pypi.org/project/stella/" target="_blank">PyPI</a>.
-                                  <br> <br>
-                                  <a href="summaries/exoplanets3.html" target="_blank" class="btn btn-primary">Read the Summary</a>
-                                  <a href="https://iopscience.iop.org/article/10.3847/1538-3881/abac0a" target="_blank" class="btn btn-info">Read the Paper</a>
-                                </p>
+                                  <a href="https://pypi.org/project/stella/" target="_blank">PyPI</a>.</p>
+</details>
+<p class="paper-links"><a href="summaries/exoplanets3.html" target="_blank" class="btn btn-primary">Read the Summary</a>
+                                  <a href="https://iopscience.iop.org/article/10.3847/1538-3881/abac0a" target="_blank" class="btn btn-info">Read the Paper</a></p>
                             </div>
                             <!-- end col -->
                         </div>
@@ -1217,13 +1266,13 @@
                         <div class="row">
 
                           <div class="col-md-4">
-                              <a href="files/posters/exssV_posters.001.png" data-rel="prettyPhoto"><img src="files/posters/exssV_posters.001.png" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/exssV_posters.001.png" data-rel="prettyPhoto"><img src="files/posters/exssV_posters.001.png" alt="Poster presented by Darryl Seligman at Extreme Solar Systems V, March 2024" class="img-responsive img-thumbnail"></a>
                               <p>Presented by Darryl Seligman at Extreme Solar Systems V in Christchurch, New Zealand (March, 2024).
                                </p>
                           </div>
 
                           <div class="col-md-4">
-                              <a href="files/posters/exssV_posters.002.png" data-rel="prettyPhoto"><img src="files/posters/exssV_posters.002.png" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/exssV_posters.002.png" data-rel="prettyPhoto"><img src="files/posters/exssV_posters.002.png" alt="Poster presented at Extreme Solar Systems V, March 2024" class="img-responsive img-thumbnail"></a>
                               <p>Presented at Extreme Solar Systems V in Christchurch, New Zealand (March, 2024).
                               </p>
                           </div>
@@ -1233,19 +1282,19 @@
                         <div class="row">
 
                           <div class="col-md-4">
-                              <a href="files/posters/coolstars21.jpeg" data-rel="prettyPhoto"><img src="files/posters/coolstars21.jpeg" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/coolstars21.jpeg" data-rel="prettyPhoto"><img src="files/posters/coolstars21.jpeg" alt="Poster presented at Cool Stars 21, July 2022" class="img-responsive img-thumbnail"></a>
                               <p>Presented at Cool Stars 21 in Toulouse, France (July, 2022).
                                </p>
                           </div>
 
                           <div class="col-md-4">
-                              <a href="files/posters/sagan_workshop_poster.jpeg" data-rel="prettyPhoto"><img src="files/posters/sagan_workshop_poster.jpeg" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/sagan_workshop_poster.jpeg" data-rel="prettyPhoto"><img src="files/posters/sagan_workshop_poster.jpeg" alt="Poster presented at the Sagan Summer Workshop, July 2021" class="img-responsive img-thumbnail"></a>
                               <p>Presented at the virtual Sagan Summer Workshop (July, 2021).
                                </p>
                           </div>
 
                           <div class="col-md-4">
-                              <a href="files/posters/coolstars_20.5.jpeg" data-rel="prettyPhoto"><img src="files/posters/coolstars_20.5.jpeg" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/coolstars_20.5.jpeg" data-rel="prettyPhoto"><img src="files/posters/coolstars_20.5.jpeg" alt="Poster presented at Cool Stars 20.5, March 2021" class="img-responsive img-thumbnail"></a>
                               <p>Presented at the virtual Cool Stars 20.5 (March, 2021).
                                </p>
                           </div>
@@ -1255,19 +1304,19 @@
                         <div class="row">
 
                           <div class="col-md-4">
-                              <a href="files/posters/k2-288.jpeg" data-rel="prettyPhoto"><img src="files/posters/k2-288.jpeg" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/k2-288.jpeg" data-rel="prettyPhoto"><img src="files/posters/k2-288.jpeg" alt="Poster on K2-288 presented at AAS 233, January 2019" class="img-responsive img-thumbnail"></a>
                               <p>Presented at the 233<sup>rd</sup> American Astronomical Society meeting in Seattle, WA (January, 2019).
                                </p>
                           </div>
 
                           <div class="col-md-4">
-                              <a href="files/posters/eleanor.jpeg" data-rel="prettyPhoto"><img src="files/posters/eleanor.jpeg" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/eleanor.jpeg" data-rel="prettyPhoto"><img src="files/posters/eleanor.jpeg" alt="Poster on eleanor presented at AAS 233, January 2019" class="img-responsive img-thumbnail"></a>
                               <p>Presented at the 233<sup>rd</sup> American Astronomical Society meeting in Seattle, WA (January, 2019).
                                </p>
                           </div>
 
                           <div class="col-md-4">
-                              <a href="files/posters/goddard_poster.png" data-rel="prettyPhoto"><img src="files/posters/goddard_poster.png" alt="" class="img-responsive img-thumbnail"></a>
+                              <a href="files/posters/goddard_poster.png" data-rel="prettyPhoto"><img src="files/posters/goddard_poster.png" alt="Poster presented at the 4th AstroCon DC Meeting, August 2017" class="img-responsive img-thumbnail"></a>
                               <p>Presented at The 4<sup>th</sup> AstroCon DC Meeting at George Washington University (August, 2017).
                               </p>
                           </div>
@@ -1283,7 +1332,7 @@
                         <div class="row">
                             <div class="col-md-6 col-md">
                                 <div class="media">
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/kLa7Bfdirxs" frameborder="0" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/kLa7Bfdirxs" title="NASA Hubble Fellowship Program Symposium talk, October 2023" loading="lazy" frameborder="0" allowfullscreen></iframe>
                                 </div>
                               </div>
                               <div class="col-md-6 col-md">
@@ -1292,6 +1341,7 @@
                                   Using TESS to understand magnetic evolution"
                                   <br>
                                   (October, 2023)
+<br><a href="https://www.youtube.com/watch?v=kLa7Bfdirxs" target="_blank">Watch on YouTube</a>
                                 </p>
                             </div>
                         </div>
@@ -1301,7 +1351,7 @@
                         <div class="row">
                             <div class="col-md-6 col-md">
                                 <div class="media">
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/gU9XGTi4qc4" frameborder="0" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/gU9XGTi4qc4" title="TESS Science Conference II talk, August 2021" loading="lazy" frameborder="0" allowfullscreen></iframe>
                                 </div>
                               </div>
                               <div class="col-md-6 col-md">
@@ -1310,6 +1360,7 @@
                                   Overview of Methods for Extracting Data from the TESS Full-Frame Images"
                                   <br>
                                   (August, 2021)
+<br><a href="https://www.youtube.com/watch?v=gU9XGTi4qc4" target="_blank">Watch on YouTube</a>
                                 </p>
                             </div>
                         </div>
@@ -1319,7 +1370,7 @@
                         <div class="row">
                             <div class="col-md-6 col-md">
                                 <div class="media">
-                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/xpvniFrA6V0" frameborder="0" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/xpvniFrA6V0" title="eleanor demonstration, online.tess.science hack week, September 2020" loading="lazy" frameborder="0" allowfullscreen></iframe>
                                 </div>
                               </div>
                               <div class="col-md-6 col-md">
@@ -1328,6 +1379,7 @@
                                   extract light curves from the TESS Full-Frame Images
                                   <br>
                                   (September, 2020)
+<br><a href="https://www.youtube.com/watch?v=xpvniFrA6V0" target="_blank">Watch on YouTube</a>
                                 </p>
                             </div>
                         </div>
